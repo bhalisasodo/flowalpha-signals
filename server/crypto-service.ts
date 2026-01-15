@@ -69,3 +69,27 @@ export async function getCryptoData(): Promise<CryptoGrouped> {
         return { large: [], mid: [], small: [] };
     }
 }
+
+// Historical Data Interface
+export interface HistoryPoint {
+    time: number;
+    priceUsd: string;
+    date: string;
+}
+
+export async function getHistoricalData(id: string, interval: string = 'd1'): Promise<HistoryPoint[]> {
+    try {
+        const response = await fetch(`https://api.coincap.io/v2/assets/${id}/history?interval=${interval}`);
+
+        if (!response.ok) {
+            throw new Error(`Failed to fetch historical data: ${response.statusText}`);
+        }
+
+        const json = await response.json();
+        // Coincap returns { data: [{ priceUsd, time, date }] }
+        return json.data;
+    } catch (error) {
+        console.error(`Error fetching history for ${id}:`, error);
+        return [];
+    }
+}
