@@ -65,3 +65,4 @@ MIT
 ---
 
 Built with ❤️ for professional traders
+# flowalpha-signals
